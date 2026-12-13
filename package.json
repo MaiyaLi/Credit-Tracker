@@ -1,0 +1,24 @@
+{
+  "name": "credit-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unlimited multi-account Google Flow daily credit monitoring application",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev:server": "npm run dev --workspace=@flow-credit-tracker/server",
+    "dev:dashboard": "npm run dev --workspace=@flow-credit-tracker/dashboard",
+    "dev:extension": "npm run dev --workspace=@flow-credit-tracker/extension",
+    "start:server": "npm run start --workspace=@flow-credit-tracker/server",
+    "backend:autostart": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-backend-autostart.ps1",
+    "backend:stop-autostart": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall-backend-autostart.ps1",
+    "build": "npm run build --workspace=@flow-credit-tracker/shared && npm run build --workspace=@flow-credit-tracker/server && npm run build --workspace=@flow-credit-tracker/dashboard && npm run build --workspace=@flow-credit-tracker/extension",
+    "typecheck": "npm run build --workspace=@flow-credit-tracker/shared && npm run typecheck --workspace=@flow-credit-tracker/server && npm run typecheck --workspace=@flow-credit-tracker/dashboard && npm run typecheck --workspace=@flow-credit-tracker/extension"
+  }
+}
